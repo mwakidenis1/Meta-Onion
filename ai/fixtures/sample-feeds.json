@@ -1,0 +1,18 @@
+[
+  {
+    "id": "feed-001",
+    "source": "sample-node",
+    "title": "Lab feed entry",
+    "content": "Sample fixture data for testing replica nodes and feeds.",
+    "timestamp": "2026-01-01T00:00:00Z",
+    "onion": null
+  },
+  {
+    "id": "feed-002",
+    "source": "sample-node",
+    "title": "Status check",
+    "content": "Verify local service health before wiring up a hidden service.",
+    "timestamp": "2026-01-02T00:00:00Z",
+    "onion": null
+  }
+]
