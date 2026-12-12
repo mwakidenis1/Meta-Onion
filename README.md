@@ -87,6 +87,27 @@ bash scripts/check-onion.sh
 
 👀 Inspect all templates, scripts, and configurations before running them in your lab environment.
 
+## 🚫 Deployment Notice
+
+This project is designed for **local Tor hidden service deployment only** — not for Vercel, Netlify, GitHub Pages, or any clearnet host. It requires Nginx + Tor running locally on `127.0.0.1:8080`. Deploying to Vercel will fail with a 404 because the project structure is not a Vercel-compatible web app.
+
+**Requirements:** Linux (recommended), Tor, Nginx, curl
+
+**To run locally:**
+
+Open the home page directly in your browser:
+```
+file:///C:/Users/Denis/Desktop/meta%20onion/replica/index.html
+```
+
+Or serve via local HTTP server (Git Bash):
+```bash
+"C:\Program Files\Git\bin\bash.exe" -lc "cd '/c/Users/Denis/Desktop/meta onion' && bash scripts/start-local.sh"
+```
+Then visit `http://127.0.0.1:8080`
+
+Do **not** deploy this to Vercel — it's a local lab/testing kit for `.onion` hidden services.
+
 ## 🧩 Key Directories
 
 **⚙️ config/:** Real Tor v3 `torrc.sample`, Nginx hidden service `nginx-onion.conf.sample`, and `replica.env.example` with operational variables (`TOR_HS_DIR`, `ONION_BIND_HOST`, `DEPLOY_MODE`, `ACTIVE_PRESET`).
