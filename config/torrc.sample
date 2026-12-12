@@ -1,21 +1,28 @@
-# meta-onion Tor hidden service sample configuration
-# Copy to config/torrc and adjust paths before running a real .onion endpoint.
+# meta-onion Tor v3 hidden service orchestration configuration
+# Copy to config/torrc and adjust paths before deploying a live .onion endpoint.
+# NEVER commit generated keys, hostname, or .env files to Git.
 
+# SOCKS proxy for local applications and curl checks
 SOCKSPort 9050
 SOCKSPolicy accept 127.0.0.1
 
-# Hidden service directory - NEVER commit private keys to Git
-HiddenServiceDir /var/lib/tor/meta-onion/
+# Control port for orchestration scripts (reads hostname, manages circuits)
+ControlPort 9051
+CookieAuthentication 1
+
+# Safe logging: redact sensitive identifiers from Tor logs
+SafeLogging 1
+
+# Data and key material directory
+DataDirectory /var/lib/tor/
+HiddenServiceDir ${TOR_HS_DIR}
+
+# Tor v3 hidden service
+HiddenServiceVersion 3
 HiddenServicePort 80 127.0.0.1:8080
 
-# Log level
-Log notice file /var/log/tor/meta-onion.log
-
-# Data directory
-DataDirectory /var/lib/tor/
-
-# Disable client
-ClientOnly 0
-
-# Network settings
+# Do not publish to directory authorities (private lab service)
 PublishServerDescriptor 0
+
+# Log destination
+Log notice file /var/log/tor/meta-onion.log
