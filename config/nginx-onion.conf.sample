@@ -1,0 +1,28 @@
+# meta-onion Nginx configuration for .onion hidden service
+# Copy to config/nginx-onion.conf.sample and adjust paths before use.
+
+server {
+    listen 8080;
+    server_name localhost;
+    root /path/to/meta-onion/replica;
+    index index.html;
+
+    # Security headers (see mods/tweaks/harden-headers.conf)
+    add_header X-Frame-Options "DENY" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Content-Security-Policy "default-src 'self';" always;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location = /status.html {
+        try_files $uri =404;
+    }
+
+    # Deny access to hidden files
+    location ~ /\.(?!well-known) {
+        deny all;
+    }
+}
