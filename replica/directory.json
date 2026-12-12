@@ -1,0 +1,20 @@
+{
+  "name": "meta-onion directory",
+  "version": "0.1.0",
+  "description": "Local .onion service directory",
+  "services": [
+    {
+      "id": "replica-home",
+      "title": "Home",
+      "path": "/",
+      "type": "html"
+    },
+    {
+      "id": "status",
+      "title": "Status",
+      "path": "/pages/status.html",
+      "type": "html"
+    }
+  ],
+  "notes": "Directory data for lab testing. Replace with real hidden service entries as needed."
+}
