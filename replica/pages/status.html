@@ -3,34 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Status - meta-onion lab</title>
+    <title>Service status - meta-onion hidden service node</title>
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
     <header>
         <h1>🧅 meta-onion</h1>
-        <p>Service status &mdash; lab testing only</p>
+        <p>Live hidden service telemetry dashboard</p>
     </header>
     <nav>
         <a href="../index.html">Home</a>
         <a href="status.html">Status</a>
+        <a href="../directory.json">Directory</a>
     </nav>
     <main>
         <section id="status">
-            <h2>Service Status</h2>
-            <p id="status-text">Checking...</p>
+            <h2>Hidden service health</h2>
+            <p id="status-text">Checking services...</p>
             <ul id="checks"></ul>
+            <div id="onion-display" class="onion-box">
+                <h3>.onion address</h3>
+                <code id="onion-hostname">loading...</code>
+            </div>
         </section>
     </main>
     <script src="../assets/app.js"></script>
     <script>
         (function() {
+            'use strict';
+
             var statusText = document.getElementById('status-text');
             var checks = document.getElementById('checks');
-            statusText.textContent = 'All local services nominal.';
-            var item = document.createElement('li');
-            item.textContent = 'Local replica: OK';
-            checks.appendChild(item);
+            var onionHostname = document.getElementById('onion-hostname');
+
+            async function loadStatus() {
+                try {
+                    var res = await fetch('/directory.json');
+                    if (res.ok) {
+                        var data = await res.json();
+                        statusText.textContent = 'Directory service reachable.';
+                        var item = document.createElement('li');
+                        item.textContent = 'Directory JSON: OK (' + data.services.length + ' services)';
+                        checks.appendChild(item);
+                    } else {
+                        throw new Error('Directory returned ' + res.status);
+                    }
+                } catch (e) {
+                    statusText.textContent = 'Directory service unavailable.';
+                    var item = document.createElement('li');
+                    item.textContent = 'Directory JSON: FAIL';
+                    checks.appendChild(item);
+                }
+
+                try {
+                    var hostname = await fetch('/api/directory');
+                    if (hostname.ok) {
+                        var info = await hostname.json();
+                        if (info.onion) {
+                            onionHostname.textContent = info.onion;
+                        }
+                    }
+                } catch (e) {
+                    onionHostname.textContent = 'unavailable';
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', loadStatus);
         })();
     </script>
 </body>
