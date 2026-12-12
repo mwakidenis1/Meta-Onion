@@ -1,18 +1,35 @@
 [
   {
     "id": "feed-001",
-    "source": "sample-node",
-    "title": "Lab feed entry",
-    "content": "Sample fixture data for testing replica nodes and feeds.",
+    "source": "onion-node",
+    "type": "service-announcement",
+    "title": "Hidden service node online",
+    "content": "Tor v3 hidden service accepting connections on loopback-bound Nginx upstream.",
     "timestamp": "2026-01-01T00:00:00Z",
-    "onion": null
+    "onion": "${ONION_ADDRESS}",
+    "bind": "127.0.0.1:8080",
+    "clearnet": false
   },
   {
     "id": "feed-002",
-    "source": "sample-node",
-    "title": "Status check",
-    "content": "Verify local service health before wiring up a hidden service.",
+    "source": "onion-node",
+    "type": "health-check",
+    "title": "Service health verified",
+    "content": "Tor daemon and Nginx upstream responding; security headers enforced; no clearnet leaks detected.",
     "timestamp": "2026-01-02T00:00:00Z",
-    "onion": null
+    "onion": "${ONION_ADDRESS}",
+    "bind": "127.0.0.1:8080",
+    "clearnet": false
+  },
+  {
+    "id": "feed-003",
+    "source": "onion-node",
+    "type": "directory-entry",
+    "title": "Service directory updated",
+    "content": "Live directory routing registered at /directory.json and /api/directory.",
+    "timestamp": "2026-01-03T00:00:00Z",
+    "onion": "${ONION_ADDRESS}",
+    "bind": "127.0.0.1:8080",
+    "clearnet": false
   }
 ]
