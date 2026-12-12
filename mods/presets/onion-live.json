@@ -1,0 +1,53 @@
+{
+  "name": "onion-live",
+  "description": "Production Tor v3 hidden service preset for live .onion deployment",
+  "deployMode": "onion",
+  "debug": false,
+  "bind": "127.0.0.1",
+  "port": 8080,
+  "tor": {
+    "hiddenServiceEnabled": true,
+    "version": 3,
+    "socksPort": 9050,
+    "controlPort": 9051,
+    "safeLogging": true,
+    "cookieAuthentication": true,
+    "publishDescriptor": false
+  },
+  "nginx": {
+    "bindHost": "127.0.0.1",
+    "bindPort": 8080,
+    "serverTokens": false,
+    "accessLog": false,
+    "onionLocation": true
+  },
+  "features": [
+    "replica-site",
+    "status-page",
+    "directory-json",
+    "api-directory",
+    "tor-hidden-service",
+    "live-onion-routing",
+    "circuit-readiness-check",
+    "live-feed-binding"
+  ],
+  "exclude": [
+    "clearnet-exposure"
+  ],
+  "security": {
+    "hardenHeaders": true,
+    "loopbackOnly": true,
+    "disableAccessLogs": true,
+    "permissionsPolicy": [
+      "geolocation",
+      "microphone",
+      "camera",
+      "sensors",
+      "magnetometer",
+      "gyroscope",
+      "accelerometer",
+      "ambient-light-sensor"
+    ],
+    "contentSecurityPolicy": "default-src 'self'; connect-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'"
+  }
+}
