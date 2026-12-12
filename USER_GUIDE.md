@@ -7,6 +7,27 @@ meta-onion is a real Tor v3 `.onion` hidden service orchestration system. It sup
 - **staging** — local pre-flight testing bound to `127.0.0.1`
 - **onion** — live Tor v3 hidden service with Nginx upstream
 
+## 🚫 Deployment Notice
+
+This project is designed for **local Tor hidden service deployment only** — not for Vercel, Netlify, GitHub Pages, or any clearnet host. It requires Nginx + Tor running locally on `127.0.0.1:8080`. Deploying to Vercel will fail because the project structure is not a Vercel-compatible web app.
+
+**Requirements:** Linux (recommended), Tor, Nginx, curl
+
+**To run locally:**
+
+Open the home page directly in your browser:
+```
+file:///C:/Users/Denis/Desktop/meta%20onion/replica/index.html
+```
+
+Or serve via local HTTP server (Git Bash):
+```bash
+"C:\Program Files\Git\bin\bash.exe" -lc "cd '/c/Users/Denis/Desktop/meta onion' && bash scripts/start-local.sh"
+```
+Then visit `http://127.0.0.1:8080`
+
+Do **not** deploy this to Vercel — it's a local lab/testing kit for `.onion` hidden services.
+
 ## Prerequisites
 
 - Tor (`tor`) for live hidden service deployment
