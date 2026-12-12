@@ -89,7 +89,7 @@ meta-onion/
 
 🧪 Run bash tests/smoke-check.sh and describe your changes clearly in your pull request.
 
-🔒 License
+# 🔒 License
 🔒 Strict Educational & Non-Commercial Restriction: This software and all associated templates, scripts, and fixtures are provided strictly for educational purpose and authorized local lab testing only. Commercial deployment, unauthorized network activity, or malicious use is strictly prohibited without explicit written permission from the author. Use with caution—the owner of the website or repository is not responsible for any misuse of the app, and you are responsible for your own actions.
 
 
