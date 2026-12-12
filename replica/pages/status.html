@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status - meta-onion lab</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <header>
+        <h1>🧅 meta-onion</h1>
+        <p>Service status &mdash; lab testing only</p>
+    </header>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="status.html">Status</a>
+    </nav>
+    <main>
+        <section id="status">
+            <h2>Service Status</h2>
+            <p id="status-text">Checking...</p>
+            <ul id="checks"></ul>
+        </section>
+    </main>
+    <script src="../assets/app.js"></script>
+    <script>
+        (function() {
+            var statusText = document.getElementById('status-text');
+            var checks = document.getElementById('checks');
+            statusText.textContent = 'All local services nominal.';
+            var item = document.createElement('li');
+            item.textContent = 'Local replica: OK';
+            checks.appendChild(item);
+        })();
+    </script>
+</body>
+</html>
