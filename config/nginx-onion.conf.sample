@@ -1,28 +1,47 @@
-# meta-onion Nginx configuration for .onion hidden service
-# Copy to config/nginx-onion.conf.sample and adjust paths before use.
+# meta-onion Nginx hidden service server block
+# Strictly bound to 127.0.0.1:8080 to prevent clearnet IP leaks.
+# Include mods/tweaks/harden-headers.conf for Tor-safe response headers.
 
 server {
-    listen 8080;
+    listen 127.0.0.1:8080;
     server_name localhost;
-    root /path/to/meta-onion/replica;
+    root ${NGINX_SITE_ROOT};
     index index.html;
 
-    # Security headers (see mods/tweaks/harden-headers.conf)
-    add_header X-Frame-Options "DENY" always;
-    add_header X-Content-Type-Options "nosniff" always;
-    add_header Referrer-Policy "no-referrer" always;
-    add_header Content-Security-Policy "default-src 'self';" always;
+    server_tokens off;
+
+    access_log off;
+    error_log /var/log/nginx/meta-onion-error.log warn;
+
+    include ${NGINX_SITE_CONF_DIR}/mods/tweaks/harden-headers.conf;
+
+    add_header Onion-Location "http://${ONION_ADDRESS}/" always;
 
     location / {
         try_files $uri $uri/ =404;
     }
 
-    location = /status.html {
+    location = /pages/status.html {
         try_files $uri =404;
     }
 
-    # Deny access to hidden files
+    location = /directory.json {
+        default_application/json;
+        try_files $uri =404;
+    }
+
+    location = /api/directory {
+        default_application/json;
+        try_files $uri =404;
+    }
+
+    # Deny access to hidden files and directories
     location ~ /\.(?!well-known) {
+        deny all;
+    }
+
+    # Deny access to configuration and environment files
+    location ~ /(config|ai|mods|scripts|tests)/ {
         deny all;
     }
 }
