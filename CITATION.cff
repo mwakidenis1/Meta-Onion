@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: meta-onion
+message: Real Tor v3 .onion hidden service orchestration, routing, and hardening system.
+type: software
+authors:
+  - given-names: Denis
+    family-names: Mwakidenis
+    email: mwakidenis1@users.noreply.github.com
+repository-code: https://github.com/mwakidenis1/Meta-Onion.git
+url: https://github.com/mwakidenis1/Meta-Onion.git
+version: 1.0.0
+date-released: "2026-12-12"
+license: MIT
+keywords:
+  - tor
+  - onion
+  - hidden-service
+  - v3
+  - nginx
+  - anonymity
+  - security
+abstract: >
+  meta-onion provisions a production-ready Tor v3 hidden service backed by
+  Nginx, with loopback-only binding, security header hardening, live .onion
+  address discovery, and end-to-end verification for educational and authorized
+  local lab testing.
