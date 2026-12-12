@@ -1,17 +1,30 @@
 {
   "name": "minimal-replica",
-  "description": "Minimal replica preset for fast local lab startup",
-  "labMode": "local",
+  "description": "Minimal replica preset for local pre-flight staging",
+  "deployMode": "staging",
   "debug": false,
   "bind": "127.0.0.1",
   "port": 8080,
+  "tor": {
+    "hiddenServiceEnabled": false,
+    "version": 3,
+    "socksPort": 9050,
+    "controlPort": 9051
+  },
   "features": [
     "replica-site",
     "status-page",
-    "directory-json"
+    "directory-json",
+    "api-directory"
   ],
   "exclude": [
-    "tor-hidden-service",
-    "real-onion-routing"
-  ]
+    "tor-daemon",
+    "live-onion-routing",
+    "clearnet-exposure"
+  ],
+  "security": {
+    "hardenHeaders": true,
+    "loopbackOnly": true,
+    "disableAccessLogs": true
+  }
 }
