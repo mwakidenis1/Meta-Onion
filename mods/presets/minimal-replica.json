@@ -1,0 +1,17 @@
+{
+  "name": "minimal-replica",
+  "description": "Minimal replica preset for fast local lab startup",
+  "labMode": "local",
+  "debug": false,
+  "bind": "127.0.0.1",
+  "port": 8080,
+  "features": [
+    "replica-site",
+    "status-page",
+    "directory-json"
+  ],
+  "exclude": [
+    "tor-hidden-service",
+    "real-onion-routing"
+  ]
+}
