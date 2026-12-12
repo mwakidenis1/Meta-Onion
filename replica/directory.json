@@ -1,20 +1,48 @@
 {
-  "name": "meta-onion directory",
-  "version": "0.1.0",
-  "description": "Local .onion service directory",
+  "name": "meta-onion hidden service directory",
+  "version": "1.0.0",
+  "description": "Live .onion service directory for meta-onion hidden service node",
+  "onion": "${ONION_ADDRESS}",
+  "bind": "127.0.0.1:8080",
+  "torVersion": 3,
   "services": [
     {
       "id": "replica-home",
       "title": "Home",
       "path": "/",
-      "type": "html"
+      "type": "html",
+      "scheme": "http",
+      "host": "127.0.0.1"
     },
     {
       "id": "status",
       "title": "Status",
       "path": "/pages/status.html",
-      "type": "html"
+      "type": "html",
+      "scheme": "http",
+      "host": "127.0.0.1"
+    },
+    {
+      "id": "directory",
+      "title": "Service Directory",
+      "path": "/directory.json",
+      "type": "json",
+      "scheme": "http",
+      "host": "127.0.0.1"
+    },
+    {
+      "id": "api-directory",
+      "title": "API Directory",
+      "path": "/api/directory",
+      "type": "json",
+      "scheme": "http",
+      "host": "127.0.0.1"
     }
   ],
-  "notes": "Directory data for lab testing. Replace with real hidden service entries as needed."
+  "security": {
+    "hardenHeaders": true,
+    "loopbackOnly": true,
+    "clearnetLeakPrevention": true
+  },
+  "notes": "Live directory routing for Tor v3 hidden service. Onion address populated at runtime from HiddenServiceDir/hostname."
 }
