@@ -105,3 +105,102 @@ bash scripts/reset-lab.sh --rotate-keys
 - Bind all services to `127.0.0.1` only
 - Use Tor Browser to verify `.onion` routes
 - Strictly educational and authorized local lab testing only
+
+## Live Tor v3 Hidden Service Deployment (WSL2 Ubuntu)
+
+On Windows 11, run the real Tor v3 hidden service through WSL2 Ubuntu so Tor and Nginx operate on Linux while the repository lives on your Windows Desktop.
+
+### Step 1 — Install WSL2 Ubuntu
+
+Open PowerShell as Administrator:
+
+```powershell
+wsl --install -d Ubuntu
+```
+
+Restart Windows if requested, then open Ubuntu from the Start menu.
+
+### Step 2 — Install required services
+
+Inside the Ubuntu terminal:
+
+```bash
+sudo apt update
+sudo apt upgrade -y
+sudo apt install -y tor nginx python3 curl
+```
+
+Verify installations:
+
+```bash
+tor --version
+nginx -v
+python3 --version
+```
+
+### Step 3 — Open Meta-Onion from Ubuntu
+
+Your Windows Desktop folder is accessible inside WSL:
+
+```bash
+cd "/mnt/c/Users/Denis/Desktop/meta onion"
+ls scripts
+ls config
+ls mods/presets
+```
+
+### Step 4 — Configure live mode
+
+```bash
+cp -n config/replica.env.example config/replica.env
+nano config/replica.env
+```
+
+Set:
+
+```ini
+DEPLOY_MODE=onion
+ACTIVE_PRESET=onion-live
+```
+
+Save with `Ctrl+O`, `Enter`, then `Ctrl+X`.
+
+### Step 5 — Inspect the live deployment script
+
+Before launching, review:
+
+```bash
+sed -n '1,240p' scripts/deploy-onion.sh
+cat mods/presets/onion-live.json
+```
+
+### Step 6 — Deploy the live hidden service
+
+```bash
+bash scripts/deploy-onion.sh
+bash scripts/check-onion.sh
+bash tests/smoke-check.sh
+```
+
+A successful deployment:
+1. Starts the Tor daemon
+2. Creates a persistent Tor v3 hidden-service identity
+3. Configures the onion-to-local-service port mapping
+4. Starts Nginx reverse proxy to the local application
+5. Generates a `.onion` hostname
+6. Passes health checks
+
+The generated hostname file contains your `.onion` address; private key files must remain secret.
+
+### Step 7 — Access your live website
+
+Retrieve the generated address:
+
+```bash
+sudo find /var/lib/tor -name hostname -type f
+cat /var/lib/tor/meta-onion/hostname
+```
+
+Open the resulting `.onion` address in Tor Browser.
+
+Your computer must remain powered on, connected to the internet, and running Tor for the service to remain available.
