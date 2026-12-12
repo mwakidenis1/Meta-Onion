@@ -1,0 +1,21 @@
+# meta-onion Tor hidden service sample configuration
+# Copy to config/torrc and adjust paths before running a real .onion endpoint.
+
+SOCKSPort 9050
+SOCKSPolicy accept 127.0.0.1
+
+# Hidden service directory - NEVER commit private keys to Git
+HiddenServiceDir /var/lib/tor/meta-onion/
+HiddenServicePort 80 127.0.0.1:8080
+
+# Log level
+Log notice file /var/log/tor/meta-onion.log
+
+# Data directory
+DataDirectory /var/lib/tor/
+
+# Disable client
+ClientOnly 0
+
+# Network settings
+PublishServerDescriptor 0
