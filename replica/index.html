@@ -3,27 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>meta-onion lab</title>
+    <title>meta-onion hidden service node</title>
     <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
     <header>
         <h1>🧅 meta-onion</h1>
-        <p>Local dark web replica &mdash; lab testing only</p>
+        <p id="onion-address">Resolving .onion hostname...</p>
     </header>
     <nav>
         <a href="#">Home</a>
         <a href="pages/status.html">Status</a>
-        <a href="#">Directory</a>
+        <a href="/directory.json">Directory</a>
     </nav>
     <main>
         <section id="welcome">
-            <h2>Welcome to the lab</h2>
-            <p>This is a local .onion replica for educational testing.</p>
+            <h2>Hidden service node active</h2>
+            <p id="node-status">Initializing Tor v3 hidden service...</p>
+            <div id="telemetry">
+                <div class="metric">
+                    <span class="label">Tor daemon</span>
+                    <span class="value" id="tor-status">unknown</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Nginx upstream</span>
+                    <span class="value" id="nginx-status">unknown</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Security headers</span>
+                    <span class="value" id="header-status">unknown</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Binding</span>
+                    <span class="value" id="bind-status">unknown</span>
+                </div>
+            </div>
         </section>
     </main>
     <footer>
-        <p>&copy; 2026 meta-onion &middot; Educational use only</p>
+        <p>&copy; 2026 meta-onion &middot; Educational use only &middot; Tor v3 hidden service</p>
     </footer>
     <script src="assets/app.js"></script>
 </body>
